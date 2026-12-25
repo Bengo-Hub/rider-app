@@ -18,6 +18,7 @@ import { useBrandConfig } from "@/hooks/useBrandConfig";
 import Image from "next/image";
 
 import { Header } from "@/components/layout/header";
+import { YearInReviewBanner } from "@/components/layout/year-in-review-banner";
 
 export default function RiderDashboard() {
   const orgSlug = useOrgSlug();
@@ -72,6 +73,7 @@ export default function RiderDashboard() {
       <Header />
 
       <main className="flex-1 space-y-6 p-4 sm:p-6">
+        <YearInReviewBanner />
         {/* No jobs while the vehicle is inactive or its insurance is missing or expired. */}
         {profile?.job_block_message && (
           <Link

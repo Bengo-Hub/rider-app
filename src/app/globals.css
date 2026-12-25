@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* shared-ui-lib's components (the Year in Review panel) style with Tailwind classes of their own. */
+@source "../../node_modules/@bengo-hub/shared-ui-lib/dist";
 
 @layer base {
   :root {

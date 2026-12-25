@@ -51,6 +51,7 @@ pnpm build          # full build (always run before pushing)
 | `useLocationTracking` | `POST /telemetry/location` |
 | `useRiderProfile` | `GET /riders/me/profile` |
 | `useMyEarnings` (TODO) | `GET /riders/me/earnings` |
+| `useMyRecap` | `GET /riders/me/recap?year=` (Year in Review: `/[orgSlug]/year`, the jobs-screen banner and the "Your year" tab in season) |
 
 ## Key Rules
 - Always run `pnpm build` before pushing
