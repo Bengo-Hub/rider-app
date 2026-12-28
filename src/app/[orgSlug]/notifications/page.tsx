@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Banknote, Bell, CheckCheck, Package, PackageX, Repeat, Settings } from "lucide-react";
+import { ArrowLeft, Banknote, Bell, CheckCheck, Package, PackageOpen, PackageX, Repeat, Settings } from "lucide-react";
 import { useOrgSlug } from "@/providers/org-slug-provider";
 import { orgRoute } from "@/lib/routes";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { useInbox, useMarkAllRead, useMarkRead, type InboxMessage } from "@/hooks/useInbox";
 
-// The rider's inbox: jobs assigned, moved to another rider or cancelled, and payouts sent.
+// The rider's inbox: jobs assigned, changed, moved to another rider or cancelled, and payouts sent.
 // Messages arrive live (LocationBeacon keeps the stream open); this page lists them.
 
 const ICONS: Record<string, typeof Bell> = {
   job_assigned: Package,
   job_unassigned: Repeat,
+  job_changed: PackageOpen,
   job_cancelled: PackageX,
   payout_sent: Banknote,
 };

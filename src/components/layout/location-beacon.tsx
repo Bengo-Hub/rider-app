@@ -13,18 +13,22 @@ import { useInboxStream } from "@/hooks/useInbox";
  * - Sends the rider's location while they are online or working a job, on every screen.
  *   Auto-dispatch only offers jobs to riders whose last position is fresh, so a rider waiting on
  *   the home screen must keep reporting it.
- * - Keeps the inbox live and shows each new message (job assigned, moved, cancelled, payout).
+ * - Keeps the inbox live and shows each new message (job assigned, changed, moved, cancelled, payout).
  */
+const WARN_TYPES = ["job_cancelled", "job_unassigned", "job_changed"];
+
 export function LocationBeacon() {
   const orgSlug = useOrgSlug();
   const user = useAuthStore((s) => s.user);
   const { data: shift } = useMyShift(orgSlug);
-  const { data: activeTask } = useActiveDelivery({ tenantSlug: orgSlug, riderId: user?.id });
+  const { data: activeTask, refetch: refetchActive } = useActiveDelivery({ tenantSlug: orgSlug, riderId: user?.id });
 
   useLocationTracking({ tenantSlug: orgSlug, enabled: !!shift?.online || !!activeTask });
 
   useInboxStream(orgSlug, (m) => {
-    const warn = m.notification_type === "job_cancelled" || m.notification_type === "job_unassigned";
+    // New items or a new amount to collect must show before the rider hands the order over.
+    if (m.notification_type === "job_changed") void refetchActive();
+    const warn = WARN_TYPES.includes(m.notification_type);
     (warn ? toast.warning : toast.success)(m.title, { description: m.body, duration: warn ? 10_000 : 6_000 });
   });
 
